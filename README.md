@@ -1,33 +1,32 @@
 # Olly Desktop
 
-Native desktop wrapper for the [Olly Dashboard](../unified-dashboard) — built with Electron.
+Native desktop app (Electron) wrapping the Olly unified dashboard (`localhost:8000`).
 
-## Features
+## Status
+Early scaffold — 2 commits. Basic structure only, not production-ready.
 
-- 🚀 Auto-starts the Flask dashboard server on launch
-- 🔄 Auto-updates via GitHub Releases (`electron-updater`)
-- 🖥️ System tray — show/hide window, quit
-- 💾 Remembers window position/size between sessions
-- 🔒 Single-instance lock
+## Stack
+- **Electron** — native wrapper
+- **Flask** (`unified-dashboard`) — auto-started on launch, serves the dashboard UI
+- **electron-updater** — auto-update support
+- **System tray** — background tray icon
 
-## Requirements
+## What's built
+- `src/main.js` — Electron main process: BrowserWindow, Flask auto-start, system tray, auto-updater
+- `src/preload.js` — preload script
+- GitHub Actions CI — `.exe` + `.AppImage` on tag push
 
-- Node.js 20+
-- Python 3 with the Olly Dashboard repo at `../unified-dashboard`
+## What's not built yet
+- No Network Services tab wired
+- No deep integration with OpenClaw API
+- No settings UI
 
-## Development
+## Repo
+`fabiopacifici-bot/olly-desktop` (public)
 
-```bash
-npm install
-npm start
-```
+## Local path
+`/home/pacificDev/.openclaw/workspace/repositories/olly-desktop`
 
-## Releases
-
-Push a tag matching `v*.*.*` to trigger the CI build:
-
-```bash
-git tag v1.0.1 && git push --tags
-```
-
-GitHub Actions will build Windows `.exe` and Linux `.AppImage`, then create a release.
+## Related
+- `unified-dashboard` — the Flask backend + HTML UI this app wraps
+- `olly-mobile` — Android companion app
